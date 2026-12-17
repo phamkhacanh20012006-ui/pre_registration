@@ -1,0 +1,31 @@
+---
+title: "Pre-Registration: Momentum and Residual Reversal in Taiwan (2008–2026)"
+author: "Pham Khac Anh (113035094)"
+date: today
+format:
+  html:
+    embed-resources: true
+---
+
+## Fixed Experimental Design
+
+- **Universe & Sample:** Top 100 largest TWSE common stocks by market capitalization at each formation date (financial firms and delisted stocks included to prevent survivorship bias), evaluated over holding months **January 2008 – November 2026 (227 months)**, with monthly raw data starting in December 2004 and daily data starting in October 2006.
+- **Main Tests (Primary):** Top-100 universe, equal- and value-weighted quintiles (`Q1` = long, `Q5` = short, `LS = Q1 - Q5`), full sample, gross and net of Taiwan trading costs (`0.1425%` buy, `0.4425%` sell; reversed on short leg; borrowing fees ignored), evaluated on **FF3** with Newey-West $t$-statistics.
+- **Secondary Tests:** FF4 and FF5 building and evaluation models, pre- vs. post-June 2015 subperiods, and my individual variant (**Student ID ending in 4: Top-200 universe** for `rev_m`, `resmom`, and `mom`).
+
+## Pre-Registered Hypotheses (Written Before Running Any Code)
+
+- **RQ1 (Abnormal Profits from `mom`, `resmom`, `rev_m`):**
+  - *Price momentum (`mom`):* I expect a small positive gross long-short return driven by medium-term underreaction, consistent with Taiwan evidence in Hao, Chu, Ho, and Ko (2016), but an insignificant net FF3 alpha once trading costs and occasional momentum crashes (e.g., 2009 rebound) are included.
+  - *Residual momentum (`resmom`):* I expect a positive gross long-short return and a higher risk-adjusted Sharpe ratio than `mom`, because ranking on 11-month FF3 residuals removes time-varying factor tilts and dampens momentum crashes (Blitz, Huij, and Martens, 2011). Due to lower turnover than reversal, I expect `resmom` to stay slightly positive after costs, though its net alpha may remain statistically borderline in Taiwan's top-100 mega-cap universe.
+  - *Monthly residual reversal (`rev_m`):* I expect a modest positive gross long-short return over the full 20-year cycle due to short-term liquidity overreaction (Blitz, Huij, Lansdorp, and Verbeek, 2013), but a strongly negative net return after Taiwan's 0.3% sell tax because monthly residual sorting generates very high turnover.
+
+- **RQ2 (Monthly vs. Weekly Residual Reversal: `rev_m` vs. `rev_w`):**
+  - I expect moving from monthly to weekly rebalancing to **increase gross long-short returns**, because liquidity shocks and bid-ask bounce reverse fastest over one-week horizons (Blitz et al., 2013). However, weekly rebalancing will multiply annual turnover roughly fourfold, causing **net returns to become deeply negative** with a break-even cost multiple well below `1.0`, confirming de Groot, Huij, and Zhou (2012).
+
+- **RQ3 (Role of Factor Models: FF3, FF4, FF5):**
+  - Expanding from FF3 (Fama and French, 1993) to Carhart FF4 (Carhart, 1997) and FF5 (Fama and French, 2015) will alter both signal composition and evaluation alphas. Adding `WML` in FF4 should reduce `mom` and `resmom` evaluation alphas toward zero while stripping momentum contamination out of reversal residuals. Adding `RMW` and `CMA` in FF5 is unlikely to systematically improve net strategy profitability because estimating two additional betas over a short 36-month window increases estimation noise.
+  - *Pre-registered Q1 overlap prediction (for U3):* Before running FF4 and FF5, I expect approximately **85%** of FF3 `Q1` stocks to remain in `Q1` under FF4 (one extra factor, `WML`) and approximately **75%–80%** to remain in `Q1` under FF5 (two extra factors, `RMW` and `CMA`).
+
+- **RQ4 (Before vs. After the Price Limit Widening on 1 June 2015: 7% to 10%):**
+  - Before June 2015, tighter $\pm 7\%$ daily price limits delayed price discovery after large shocks, which could sustain short-term continuation or slow reversal; widening the limit to $\pm 10\%$ after June 2015 allowed faster intraday price adjustment (and coincided with rising institutional/foreign mega-cap concentration in Taiwan). Therefore, I expect **stronger gross short-term reversal before June 2015** and weaker reversal—alongside stronger large-cap momentum trends—after June 2015, though high trading costs should keep net reversal negative in both subperiods.
